@@ -1,0 +1,32 @@
+{% extends "_layout.html" %}
+{% block content %}
+<main class="flex-grow w-full pb-20 pt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <h1 class="text-3xl font-bold tracking-tight mb-10">My Orders</h1>
+
+    {% if orders|length == 0 %}
+    <div class="bg-secondary border border-gray-200 rounded px-6 py-10 text-center">
+      <p class="text-[15px]">No orders yet.</p>
+      <a href="/index.html"
+        class="inline-block mt-6 bg-primary text-white rounded px-8 py-3 text-sm font-medium hover:bg-red-600 transition">Shop
+        now</a>
+    </div>
+    {% else %}
+    <div class="space-y-4">
+      {% for o in orders %}
+      <div class="border border-gray-200 rounded p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <div class="font-semibold">Order #{{ o.id }}</div>
+          <div class="text-sm text-gray-500">Status: {{ o.status }}</div>
+          <div class="text-sm text-gray-500">Total: {{ money_fmt(o.currency, o.total_minor) }}</div>
+        </div>
+        <a href="/order-confirmed.html?order_id={{ o.id }}"
+          class="inline-block border border-gray-400 text-black px-6 py-2 rounded hover:bg-gray-50 transition text-sm font-medium">View</a>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
+

@@ -1,0 +1,58 @@
+{% extends "_layout.html" %}
+{% block content %}
+<main class="flex-grow w-full pb-20 pt-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between mb-8">
+      <h1 class="text-3xl font-bold tracking-tight">My Listings</h1>
+      <a href="/add-listings.html"
+        class="inline-flex items-center gap-2 bg-primary text-white px-5 py-2.5 rounded text-sm font-medium hover:bg-red-600 transition">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+        </svg>
+        Add Listing
+      </a>
+    </div>
+
+    {% if listings|length == 0 %}
+    <div class="bg-secondary border border-gray-200 rounded px-6 py-16 text-center">
+      <p class="text-gray-500">No listings found.</p>
+    </div>
+    {% else %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {% for p in listings %}
+      <div class="group border border-gray-200 rounded-lg overflow-hidden hover:shadow-md transition">
+        <div class="relative">
+          <img src="{{ p.image_url }}" alt="{{ p.name }}"
+            class="w-full h-48 object-cover">
+          <div class="absolute top-2 right-2 flex gap-1">
+            <span class="text-[11px] px-2 py-0.5 rounded-full font-medium
+              {% if p.active %}bg-green-100 text-green-700{% else %}bg-gray-100 text-gray-500{% endif %}">
+              {{ 'Active' if p.active else 'Inactive' }}
+            </span>
+          </div>
+        </div>
+        <div class="p-4">
+          <p class="text-xs text-gray-400 mb-1">{{ p.category }}</p>
+          <h3 class="font-medium text-gray-900 text-sm mb-2 truncate">{{ p.name }}</h3>
+          <p class="text-primary font-semibold text-sm">{{ money_fmt(p.currency, p.price_minor) }}</p>
+          <div class="flex gap-2 mt-3">
+            <a href="/edit-listing.html?slug={{ p.slug }}"
+              class="flex-1 text-center border border-gray-300 text-gray-700 text-xs py-1.5 rounded hover:bg-gray-50 transition">
+              Edit
+            </a>
+            <form method="post" action="/seller/listings/{{ p.id }}/delete"
+              onsubmit="return confirm('Delete this listing?')">
+              <button type="submit"
+                class="border border-red-300 text-red-600 text-xs py-1.5 px-3 rounded hover:bg-red-50 transition">
+                Delete
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</main>
+{% endblock %}
